@@ -30,8 +30,10 @@ export function useGsapMotion(scope: React.RefObject<HTMLElement | null>, deps: 
         gsap.fromTo(image, { x: 55, opacity: 0, rotate: 2 }, { x: 0, opacity: 1, rotate: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: image, start: "top 85%", toggleActions: "play none none reverse" } });
       });
 
+      // Reveal the whole card with a lift (no end-state rotation here, so the title/description text
+      // underneath stays upright — only the cover-art stack below carries the comic-book tilt via CSS).
       gsap.utils.toArray<HTMLElement>(".comic-book").forEach((book, index) => {
-        gsap.fromTo(book, { y: 70, opacity: 0, rotate: index % 2 ? 4 : -4 }, { y: 0, opacity: 1, rotate: index % 2 ? 2 : -2, duration: 1, delay: index * .05, ease: "back.out(1.15)", scrollTrigger: { trigger: book, start: "top 86%", toggleActions: "play none none reverse" } });
+        gsap.fromTo(book, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1, delay: index * .05, ease: "back.out(1.15)", scrollTrigger: { trigger: book, start: "top 86%", toggleActions: "play none none reverse" } });
       });
 
       gsap.utils.toArray<HTMLElement>(".gallery-project-row").forEach((row, index) => {

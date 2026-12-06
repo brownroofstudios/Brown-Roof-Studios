@@ -65,3 +65,13 @@ export function seekAudio(value: number) {
 }
 
 export function pauseAudio() { audio?.pause(); }
+
+/** Fully stops playback and clears the current track, which hides the persistent player bar. */
+export function closeAudio() {
+  if (!audio) return;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+  snapshot = { src: "", title: "", episodeLabel: "", currentTime: 0, duration: 0, playing: false, loaded: false };
+  emit();
+}
